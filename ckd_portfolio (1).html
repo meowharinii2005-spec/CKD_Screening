@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>CKD Screening System — Project Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500&family=Hind:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#c9e3fd;
+  --bg2:#bbd9f7;
+  --bg3:#d6ffe2;
+  --card:#ffffff;
+  --card2:#f8fafc;
+  --border:#e2e8f0;
+  --border2:#cbd5e1;
+  --accent:#070f0d;
+  --accent2:#ee00ff29;
+  --accent3:#ff6b6b;
+  --accent4:#f0a500;
+  --text:#1e293b;
+  --text2:#000813;
+  --text3:#94a3b800;
+  --white:#38053c;
+  --font-display:'Playfair Display',serif;
+  --font-head:'Syne',sans-serif;
+  --font-body:'Hind',sans-serif;
+  --font-mono:'JetBrains Mono',monospace;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:15px;line-height:1.7;overflow-x:hidden}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+
+/* ===== NAV ===== */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  background:rgba(10,15,26,0.92);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+  padding:0 2rem;height:56px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.nav-brand{font-family:var(--font-head);font-weight:800;font-size:13px;letter-spacing:0.15em;text-transform:uppercase;color:var(--accent)}
+.nav-links{display:flex;gap:2rem}
+.nav-links a{font-size:12px;font-family:var(--font-head);font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--text2);text-decoration:none;transition:color 0.2s}
+.nav-links a:hover{color:var(--accent)}
+
+/* ===== HERO ===== */
+.hero{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;padding:6rem 2rem 4rem;
+  background:radial-gradient(ellipse 80% 60% at 50% 0%, rgba(0,200,150,0.08) 0%, transparent 70%),
+             radial-gradient(ellipse 60% 40% at 80% 80%, rgba(0,163,255,0.06) 0%, transparent 60%),
+             var(--bg);
+}
+.hero-grid-bg{
+  position:absolute;inset:0;
+  background-image:linear-gradient(var(--border) 1px, transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);
+  background-size:60px 60px;opacity:0.3;
+}
+.hero-content{position:relative;z-index:2;text-align:center;max-width:860px}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:6px 16px;border-radius:20px;
+  border:1px solid rgba(0,200,150,0.3);
+  background:rgba(0,200,150,0.08);
+  font-family:var(--font-mono);font-size:11px;color:var(--accent);
+  letter-spacing:0.1em;text-transform:uppercase;margin-bottom:2rem;
+}
+.hero-badge::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--accent);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(1.4)}}
+.hero-title{font-family:var(--font-display);font-size:clamp(2rem,5vw,3.6rem);font-weight:700;line-height:1.15;margin-bottom:1.25rem;color:var(--white)}
+.hero-title span{color:var(--accent);font-style:italic}
+.hero-sub{font-size:16px;color:var(--text2);max-width:600px;margin:0 auto 2.5rem;font-weight:300;line-height:1.8}
+.hero-authors{
+  display:flex;justify-content:center;flex-wrap:wrap;gap:1rem;margin-bottom:2.5rem
+}
+.author-pill{
+  padding:8px 20px;border-radius:30px;
+  background:var(--card);border:1px solid var(--border2);
+  font-size:13px;font-family:var(--font-head);font-weight:600;color:var(--text)
+}
+.author-pill span{color:var(--text2);font-weight:400;font-size:11px;display:block;margin-top:2px}
+.hero-stats{
+  display:flex;justify-content:center;flex-wrap:wrap;gap:2rem;
+  padding:2rem;border-radius:16px;
+  background:rgba(255,255,255,0.03);border:1px solid var(--border);
+}
+.hero-stat-val{font-family:var(--font-mono);font-size:24px;font-weight:500;color:var(--accent)}
+.hero-stat-lbl{font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:0.1em;margin-top:2px}
+
+/* ===== SECTION LAYOUT ===== */
+section{padding:5rem 2rem;max-width:1100px;margin:0 auto}
+.section-header{margin-bottom:3rem}
+.section-label{font-family:var(--font-mono);font-size:11px;color:var(--accent);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:0.5rem}
+.section-title{font-family:var(--font-display);font-size:clamp(1.8rem,3vw,2.6rem);font-weight:700;color:var(--white);line-height:1.2}
+.section-line{width:60px;height:3px;background:linear-gradient(90deg,var(--accent),transparent);margin-top:1rem;border-radius:2px}
+
+/* ===== CARDS ===== */
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.75rem;transition:border-color 0.2s,transform 0.2s}
+.card:hover{border-color:var(--border2);transform:translateY(-2px)}
+.card-label{font-family:var(--font-mono);font-size:10px;color:var(--text3);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:0.5rem}
+.card-title{font-family:var(--font-head);font-size:16px;font-weight:700;color:var(--white);margin-bottom:1rem}
+
+/* ===== INTRO GRID ===== */
+.intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.problem-list{list-style:none;display:flex;flex-direction:column;gap:12px;margin-top:0.5rem}
+.problem-list li{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:var(--text2)}
+.prob-icon{width:32px;height:32px;border-radius:8px;background:rgba(255,107,107,0.12);border:1px solid rgba(255,107,107,0.2);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:14px}
+.prob-icon.teal{background:rgba(0,200,150,0.1);border-color:rgba(0,200,150,0.2)}
+.obj-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:0.5rem}
+.obj-item{padding:10px 12px;border-radius:8px;background:rgba(0,200,150,0.06);border:1px solid rgba(0,200,150,0.15);font-size:12px;color:var(--text2);display:flex;gap:8px;align-items:flex-start}
+.obj-dot{width:5px;height:5px;border-radius:50%;background:var(--accent);flex-shrink:0;margin-top:5px}
+
+/* ===== FLOWCHART ===== */
+.flowchart{display:flex;flex-direction:column;align-items:center;gap:0;padding:2rem 1rem}
+.flow-node{
+  padding:12px 28px;border-radius:10px;text-align:center;
+  font-size:13px;font-family:var(--font-head);font-weight:600;color:var(--white);
+  min-width:200px;position:relative;
+}
+.flow-node.start{background:linear-gradient(135deg,#1a3a2a,#0d2e1f);border:1px solid var(--accent);color:var(--accent)}
+.flow-node.process{background:var(--card2);border:1px solid var(--border2)}
+.flow-node.sensor{background:rgba(0,163,255,0.1);border:1px solid rgba(0,163,255,0.3);color:var(--accent2)}
+.flow-node.esp{background:rgba(240,165,0,0.1);border:1px solid rgba(240,165,0,0.3);color:var(--accent4)}
+.flow-node.output-n{background:rgba(0,200,150,0.08);border:1px solid rgba(0,200,150,0.25);color:var(--accent)}
+.flow-node.output-m{background:rgba(240,165,0,0.08);border:1px solid rgba(240,165,0,0.25);color:var(--accent4)}
+.flow-node.output-h{background:rgba(255,107,107,0.08);border:1px solid rgba(255,107,107,0.25);color:var(--accent3)}
+.flow-arrow{width:2px;height:28px;background:linear-gradient(180deg,var(--border2),var(--accent));margin:0 auto}
+.flow-split{display:flex;gap:2rem;align-items:flex-start;justify-content:center;width:100%}
+.flow-branch{display:flex;flex-direction:column;align-items:center;gap:0}
+.flow-h-line{height:2px;background:var(--border2);width:120px;margin-top:14px}
+.flow-split-row{display:flex;align-items:flex-start;justify-content:center;width:100%}
+.flow-join{display:flex;gap:2rem;justify-content:center;align-items:flex-end}
+.flow-outputs{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.flow-label-row{display:flex;justify-content:center;gap:16px;margin-bottom:4px}
+.flow-lbl{font-size:10px;font-family:var(--font-mono);color:var(--text3);letter-spacing:0.08em}
+
+/* ===== ARCH BLOCK DIAGRAM ===== */
+.arch-diagram{padding:2rem;background:var(--bg2);border-radius:16px;border:1px solid var(--border)}
+.arch-row{display:flex;align-items:center;justify-content:center;gap:0;flex-wrap:wrap}
+.arch-block{
+  padding:14px 20px;border-radius:10px;text-align:center;
+  font-size:12px;font-family:var(--font-head);font-weight:700;
+  min-width:120px;
+}
+.arch-block .sub{font-size:10px;font-weight:400;color:var(--text3);margin-top:2px;font-family:var(--font-body)}
+.ab-sample{background:rgba(0,163,255,0.1);border:1px solid rgba(0,163,255,0.3);color:var(--accent2)}
+.ab-strip{background:rgba(240,165,0,0.1);border:1px solid rgba(240,165,0,0.3);color:var(--accent4)}
+.ab-rgb{background:rgba(0,200,150,0.1);border:1px solid rgba(0,200,150,0.3);color:var(--accent)}
+.ab-ir{background:rgba(200,100,255,0.1);border:1px solid rgba(200,100,255,0.3);color:#c864ff}
+.ab-esp{background:rgba(240,165,0,0.15);border:2px solid rgba(240,165,0,0.5);color:var(--accent4)}
+.ab-acr{background:rgba(0,200,150,0.12);border:1px solid rgba(0,200,150,0.3);color:var(--accent)}
+.ab-turb{background:rgba(200,100,255,0.1);border:1px solid rgba(200,100,255,0.3);color:#c864ff}
+.ab-out{background:rgba(255,107,107,0.1);border:1px solid rgba(255,107,107,0.3);color:var(--accent3)}
+.arch-arrow{font-size:18px;color:var(--text3);padding:0 6px;flex-shrink:0}
+.arch-divider{width:100%;height:1px;background:var(--border);margin:1.5rem 0}
+.arch-center{display:flex;justify-content:center;margin:1rem 0}
+.arch-vline{width:2px;height:40px;background:var(--border2);margin:0 auto}
+.arch-col{display:flex;flex-direction:column;align-items:center}
+.arch-label{font-size:10px;font-family:var(--font-mono);color:var(--text3);text-transform:uppercase;letter-spacing:0.1em;text-align:center;margin-top:6px}
+
+/* ===== CALIBRATION CHART ===== */
+.chart-wrap{background:var(--bg2);border-radius:12px;border:1px solid var(--border);padding:1.5rem;position:relative}
+.chart-title{font-size:13px;font-family:var(--font-head);font-weight:700;color:var(--text2);margin-bottom:1rem;text-align:center}
+canvas{display:block;width:100%!important}
+
+/* ===== HARDWARE TABLE ===== */
+.hw-table{width:100%;border-collapse:collapse;font-size:13px}
+.hw-table th{padding:10px 14px;text-align:left;font-family:var(--font-head);font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--text3);border-bottom:1px solid var(--border)}
+.hw-table td{padding:12px 14px;border-bottom:1px solid var(--border);color:var(--text2);vertical-align:top}
+.hw-table tr:last-child td{border-bottom:none}
+.hw-table tr:hover td{background:rgba(255,255,255,0.02)}
+.comp-badge{display:inline-block;padding:3px 10px;border-radius:6px;font-family:var(--font-mono);font-size:11px;font-weight:500}
+.cb-blue{background:rgba(0,163,255,0.12);color:var(--accent2);border:1px solid rgba(0,163,255,0.2)}
+.cb-teal{background:rgba(0,200,150,0.1);color:var(--accent);border:1px solid rgba(0,200,150,0.2)}
+.cb-amber{background:rgba(240,165,0,0.1);color:var(--accent4);border:1px solid rgba(240,165,0,0.2)}
+.cb-purple{background:rgba(200,100,255,0.1);color:#f50404;border:1px solid rgba(200,100,255,0.2)}
+.cb-red{background:rgba(255,107,107,0.1);color:var(--accent3);border:1px solid rgba(255,107,107,0.2)}
+
+/* ===== WORKING PRINCIPLE CARDS ===== */
+.principle-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+.principle-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.5rem;position:relative;overflow:hidden}
+.principle-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.pc-rgb::before{background:linear-gradient(90deg,var(--accent2),var(--accent))}
+.pc-acr::before{background:linear-gradient(90deg,var(--accent),var(--accent4))}
+.pc-turb::before{background:linear-gradient(90deg,#ff6464,var(--accent2))}
+.pc-num{font-family:var(--font-mono);font-size:28px;font-weight:500;color:var(--border2);position:absolute;top:1.25rem;right:1.25rem}
+.pc-icon{font-size:24px;margin-bottom:0.75rem}
+.pc-title{font-family:var(--font-head);font-size:15px;font-weight:700;color:var(--white);margin-bottom:0.5rem}
+.pc-body{font-size:13px;color:var(--text2);line-height:1.6}
+.formula-box{margin-top:1rem;padding:10px 14px;border-radius:8px;background:rgba(0,200,150,0.06);border:1px solid rgba(0,200,150,0.2);font-family:var(--font-mono);font-size:13px;color:var(--accent);text-align:center}
+
+/* ===== RESULTS TABLE ===== */
+.results-table{width:100%;border-collapse:collapse;font-size:13px}
+.results-table th{padding:12px 16px;text-align:left;font-family:var(--font-head);font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--text3);background:var(--bg2);border-bottom:1px solid var(--border)}
+.results-table th:first-child{border-radius:8px 0 0 0}
+.results-table th:last-child{border-radius:0 8px 0 0}
+.results-table td{padding:12px 16px;border-bottom:1px solid var(--border);color:var(--text2)}
+.results-table tr:hover td{background:rgba(255,255,255,0.015)}
+.risk-pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600;font-family:var(--font-head)}
+.rp-normal{background:rgba(0,200,150,0.1);color:var(--accent);border:1px solid rgba(0,200,150,0.25)}
+.rp-moderate{background:rgba(240,165,0,0.1);color:var(--accent4);border:1px solid rgba(240,165,0,0.25)}
+.rp-high{background:rgba(255,107,107,0.1);color:var(--accent3);border:1px solid rgba(255,107,107,0.25)}
+.rp-dot{width:5px;height:5px;border-radius:50%}
+
+/* ===== ACR BAR CHART ===== */
+.bar-chart{display:flex;flex-direction:column;gap:12px;padding:1rem 0}
+.bar-row{display:flex;align-items:center;gap:12px}
+.bar-label{font-size:11px;font-family:var(--font-mono);color:var(--text3);width:80px;text-align:right;flex-shrink:0}
+.bar-track{flex:1;height:20px;background:var(--bg);border-radius:4px;overflow:hidden}
+.bar-fill{height:100%;border-radius:4px;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;font-size:10px;font-family:var(--font-mono);font-weight:500;transition:width 1s ease}
+.bf-normal{background:linear-gradient(90deg,rgba(0,200,150,0.3),var(--accent));color:#fff}
+.bf-moderate{background:linear-gradient(90deg,rgba(240,165,0,0.3),var(--accent4));color:#fff}
+.bf-high{background:linear-gradient(90deg,rgba(255,107,107,0.3),var(--accent3));color:#fff}
+
+/* ===== NOVELTY GRID ===== */
+.novelty-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.25rem}
+.novelty-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.5rem;display:flex;gap:1rem;align-items:flex-start;transition:border-color 0.2s,transform 0.2s}
+.novelty-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.novelty-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.ni-teal{background:rgba(0,200,150,0.12);border:1px solid rgba(0,200,150,0.2)}
+.ni-blue{background:rgba(0,163,255,0.12);border:1px solid rgba(0,163,255,0.2)}
+.ni-amber{background:rgba(240,165,0,0.12);border:1px solid rgba(240,165,0,0.2)}
+.ni-purple{background:rgba(200,100,255,0.12);border:1px solid rgba(200,100,255,0.2)}
+.ni-red{background:rgba(255,107,107,0.12);border:1px solid rgba(255,107,107,0.2)}
+.novelty-title{font-family:var(--font-head);font-size:14px;font-weight:700;color:var(--white);margin-bottom:4px}
+.novelty-body{font-size:13px;color:var(--text2);line-height:1.55}
+
+/* ===== COMPARISON TABLE ===== */
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+.compare-card{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.compare-head{padding:1rem 1.5rem;font-family:var(--font-head);font-size:14px;font-weight:700;display:flex;align-items:center;gap:10px}
+.ch-trad{background:rgba(255,107,107,0.08);border-bottom:1px solid rgba(255,107,107,0.2);color:var(--accent3)}
+.ch-prop{background:rgba(0,200,150,0.08);border-bottom:1px solid rgba(0,200,150,0.2);color:var(--accent)}
+.compare-body{padding:1rem 1.5rem}
+.compare-item{padding:8px 0;border-bottom:1px solid var(--border);font-size:13px;color:var(--text2);display:flex;gap:8px;align-items:flex-start}
+.compare-item:last-child{border-bottom:none}
+.ci-icon{flex-shrink:0;width:16px;font-size:13px}
+
+/* ===== FUTURE SCOPE TIMELINE ===== */
+.timeline{position:relative;padding-left:2rem}
+.timeline::before{content:'';position:absolute;left:8px;top:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--accent),var(--accent2),#c864ff,var(--accent4))}
+.tl-item{position:relative;margin-bottom:2rem}
+.tl-dot{position:absolute;left:-2rem;width:18px;height:18px;border-radius:50%;border:2px solid var(--bg);top:0}
+.tl-content{padding:1rem 1.25rem;border-radius:12px;background:var(--card);border:1px solid var(--border)}
+.tl-title{font-family:var(--font-head);font-size:14px;font-weight:700;color:var(--white);margin-bottom:4px}
+.tl-body{font-size:13px;color:var(--text2)}
+.tl-phase{font-family:var(--font-mono);font-size:10px;letter-spacing:0.1em;text-transform:uppercase;padding:2px 8px;border-radius:4px;display:inline-block;margin-bottom:6px}
+
+/* ===== ACR GAUGE ===== */
+.gauge-section{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;align-items:start}
+.gauge-wrap{background:var(--bg2);border-radius:16px;border:1px solid var(--border);padding:1.5rem;text-align:center}
+.gauge-title{font-size:12px;font-family:var(--font-mono);color:var(--text3);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:1rem}
+.acr-scale{display:flex;flex-direction:column;gap:8px;margin-top:0.5rem}
+.acr-scale-row{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--text2)}
+.acr-swatch{width:12px;height:12px;border-radius:3px;flex-shrink:0}
+
+/* ===== LIMITATIONS ===== */
+.limit-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+.limit-card{padding:1.25rem;border-radius:12px;background:rgba(255,107,107,0.04);border:1px solid rgba(255,107,107,0.12);display:flex;gap:12px}
+.limit-icon{font-size:18px;flex-shrink:0;margin-top:2px}
+.limit-title{font-size:13px;font-weight:500;color:var(--text);font-family:var(--font-head);margin-bottom:3px}
+.limit-body{font-size:12px;color:var(--text2)}
+
+/* ===== CONCLUSION ===== */
+.conclusion-hero{
+  background:linear-gradient(135deg,rgba(0,200,150,0.08),rgba(0,163,255,0.06));
+  border:1px solid rgba(0,200,150,0.2);border-radius:20px;padding:3rem;
+  position:relative;overflow:hidden
+}
+.conclusion-hero::after{
+  content:'CKD';position:absolute;right:-20px;bottom:-30px;
+  font-family:var(--font-display);font-size:180px;font-weight:700;
+  color:rgba(0,200,150,0.04);pointer-events:none;line-height:1
+}
+.conclusion-text{font-size:16px;color:var(--text2);line-height:1.85;max-width:700px}
+.conclusion-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:2rem}
+.chip{padding:6px 16px;border-radius:20px;font-size:12px;font-family:var(--font-head);font-weight:600}
+.chip-teal{background:rgba(0,200,150,0.1);border:1px solid rgba(0,200,150,0.25);color:var(--accent)}
+.chip-blue{background:rgba(0,163,255,0.1);border:1px solid rgba(0,163,255,0.25);color:var(--accent2)}
+
+/* ===== REFERENCES ===== */
+.ref-item{padding:1rem 1.25rem;border-left:3px solid var(--accent);border-radius:0 8px 8px 0;background:var(--card);margin-bottom:0.75rem;font-size:13px;color:var(--text2)}
+.ref-item strong{color:var(--text);font-family:var(--font-head)}
+
+/* ===== FULL-WIDTH WRAPPERS ===== */
+.full-bleed{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.full-bleed>section{padding-top:4rem;padding-bottom:4rem}
+
+/* ===== KEYWORDS ===== */
+.kw-cloud{display:flex;flex-wrap:wrap;gap:10px;margin-top:0.75rem}
+.kw{padding:6px 16px;border-radius:20px;font-size:12px;border:1px solid var(--border2);color:var(--text2);font-family:var(--font-mono)}
+
+/* ===== SENSOR SIGNAL CHART ===== */
+.signal-chart{display:flex;align-items:flex-end;gap:6px;height:120px;padding:0 0.5rem}
+.signal-bar-wrap{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px}
+.signal-bar{width:100%;border-radius:4px 4px 0 0;transition:height 0.3s}
+.signal-bar-lbl{font-size:9px;font-family:var(--font-mono);color:var(--text3);text-align:center}
+
+/* ===== TURBIDITY VISUAL ===== */
+.turb-visual{display:flex;gap:1rem;align-items:center;justify-content:center;padding:1rem 0}
+.turb-col{text-align:center;flex:1}
+.turb-circle{width:64px;height:64px;border-radius:50%;margin:0 auto 8px;border:2px solid var(--border2);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.turb-inner{width:30px;height:30px;border-radius:50%;font-size:18px;display:flex;align-items:center;justify-content:center}
+.turb-label{font-size:11px;color:var(--text3);font-family:var(--font-mono)}
+.turb-val{font-size:13px;font-weight:600;font-family:var(--font-head);margin-top:3px}
+.turb-arrow{font-size:20px;color:var(--text3);flex-shrink:0}
+
+/* ===== PERFORMANCE METRICS ===== */
+.perf-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.perf-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.25rem;text-align:center}
+.perf-val{font-family:var(--font-mono);font-size:26px;font-weight:500;color:var(--accent)}
+.perf-label{font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:0.08em;margin-top:4px;font-family:var(--font-head)}
+.perf-sub{font-size:11px;color:var(--text3);margin-top:3px}
+
+/* ===== FOOTER ===== */
+footer{background:var(--bg);border-top:1px solid var(--border);padding:2rem;text-align:center;font-size:12px;color:var(--text3);font-family:var(--font-mono)}
+footer span{color:var(--accent)}
+
+/* ===== MISC ===== */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.three-col{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+.mt1{margin-top:1rem}.mt2{margin-top:1.5rem}.mb1{margin-bottom:1rem}
+.text-accent{color:var(--accent)}.text-accent2{color:var(--accent2)}.text-amber{color:var(--accent4)}.text-red{color:var(--accent3)}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">CKD Screening System</div>
+  <div class="nav-links">
+    <a href="#intro">Intro</a>
+    <a href="#arch">Architecture</a>
+    <a href="#working">Working</a>
+    <a href="#results">Results</a>
+    <a href="#novelty">Novelty</a>
+    <a href="#future">Future</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-content">
+
+    <!-- REMOVED BADGE LINE -->
+
+    <h1 class="hero-title">
+      Low Cost Optical Embedded System<br/>
+      for <span>Early Kidney Health Screening</span><br/>
+      Using ACR & Turbidity
+    </h1>
+
+    <p class="hero-sub">
+      A portable, point-of-care diagnostic device combining RGB colorimetric sensing 
+      and infrared turbidity analysis for real-time Albumin–Creatinine Ratio estimation 
+      and CKD risk classification.
+    </p>
+
+    <div class="hero-authors">
+      <div class="author-pill">
+        Birendra Prasad Yadav
+        <span>RA2311013010114</span>
+      </div>
+
+      <div class="author-pill">
+        Surya S
+        <span>RA2311013010083</span>
+      </div>
+
+      <div class="author-pill">
+        Anush A
+        <span>RA2311013010085</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== ABSTRACT ===== -->
+<section id="abstract">
+  <div class="section-header">
+    <div class="section-label">01 — Abstract</div>
+    <h2 class="section-title">Research Overview</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="card">
+    <p style="font-size:15px;color:var(--text2);line-height:1.9;margin-bottom:1.25rem">
+      Chronic Kidney Disease (CKD) is a major global health concern, particularly in regions with limited diagnostic facilities. Early detection of abnormal albumin levels in urine is essential for preventing kidney failure and related complications. This work presents a <strong style="color:var(--accent)">low-cost optical embedded system</strong> for early kidney health screening using <strong style="color:var(--accent)">Albumin-Creatinine Ratio (ACR)</strong> estimation and turbidity-based urine analysis.
+    </p>
+    <p style="font-size:15px;color:var(--text2);line-height:1.9;margin-bottom:1.5rem">
+      An RGB color sensor detects colorimetric changes in reagent strips to estimate albumin and creatinine concentrations, while an <strong style="color:var(--accent2)">infrared LED–photodiode turbidity module</strong> measures scattered light intensity to detect urine cloudiness. An <strong style="color:var(--accent4)">ESP32 microcontroller</strong> processes sensor signals and performs ACR estimation for preliminary kidney risk assessment.
+    </p>
+    <div class="kw-cloud">
+      <span class="kw">Chronic Kidney Disease</span>
+      <span class="kw">ACR Estimation</span>
+      <span class="kw">Optical Biosensing</span>
+      <span class="kw">Embedded System</span>
+      <span class="kw">Point-of-Care Diagnostics</span>
+      <span class="kw">Turbidity Analysis</span>
+      <span class="kw">RGB Colorimetry</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== INTRODUCTION ===== -->
+<div class="full-bleed" id="intro">
+<section>
+  <div class="section-header">
+    <div class="section-label">02 — Introduction</div>
+    <h2 class="section-title">Problem & Objectives</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="intro-grid">
+    <div class="card">
+      <div class="card-label">Problem Statement</div>
+      <div class="card-title">Why Early CKD Detection Matters</div>
+      <ul class="problem-list">
+        <li><span class="prob-icon">🔬</span><div><strong style="color:var(--text)">Silent Progression</strong><br/>CKD often remains undiagnosed until advanced stages with no symptoms in early phases.</div></li>
+        <li><span class="prob-icon">💰</span><div><strong style="color:var(--text)">Expensive Lab Tests</strong><br/>Conventional diagnostic methods require laboratory equipment and trained personnel.</div></li>
+        <li><span class="prob-icon">🌍</span><div><strong style="color:var(--text)">Rural Inaccessibility</strong><br/>Limited access in rural and low-resource healthcare settings worldwide.</div></li>
+        <li><span class="prob-icon teal">🩺</span><div><strong style="color:var(--text)">No Frequent Monitoring</strong><br/>Not suitable for regular home-based monitoring of at-risk individuals.</div></li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-label">Project Objectives</div>
+      <div class="card-title">What We Set Out to Achieve</div>
+      <div class="obj-grid">
+        <div class="obj-item"><span class="obj-dot"></span>Develop portable CKD screening device</div>
+        <div class="obj-item"><span class="obj-dot"></span>Measure albumin & creatinine via urine strips</div>
+        <div class="obj-item"><span class="obj-dot"></span>Calculate ACR using embedded processor</div>
+        <div class="obj-item"><span class="obj-dot"></span>Detect urine turbidity as secondary indicator</div>
+        <div class="obj-item"><span class="obj-dot"></span>Provide real-time 3-tier risk classification</div>
+        <div class="obj-item"><span class="obj-dot"></span>Ensure affordability & rural deployability</div>
+      </div>
+      <div style="margin-top:1.25rem;padding:1rem;border-radius:10px;background:rgba(0,200,150,0.06);border:1px solid rgba(0,200,150,0.15)">
+        <div style="font-size:12px;color:var(--accent);font-family:var(--font-mono);margin-bottom:6px">IMPACT GOAL</div>
+        <div style="font-size:13px;color:var(--text2)">Enable preliminary kidney screening for 50M+ people in low-resource settings through a device costing a fraction of conventional diagnostics.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMPARISON TABLE -->
+  <div class="mt2 mb1" style="margin-top:2rem">
+    <div class="card-label mb1" style="margin-bottom:0.75rem;font-family:var(--font-mono);font-size:10px;color:var(--text3);letter-spacing:0.12em;text-transform:uppercase">Traditional vs Proposed System</div>
+  </div>
+  <div class="compare-grid">
+    <div class="compare-card">
+      <div class="compare-head ch-trad">⚠ Traditional Diagnostic Method</div>
+      <div class="compare-body">
+        <div class="compare-item"><span class="ci-icon">✗</span>Requires full laboratory setup with centrifuges and analyzers</div>
+        <div class="compare-item"><span class="ci-icon">✗</span>Needs trained clinical personnel to operate</div>
+        <div class="compare-item"><span class="ci-icon">✗</span>Results take hours to days</div>
+        <div class="compare-item"><span class="ci-icon">✗</span>High cost — not suitable for frequent monitoring</div>
+        <div class="compare-item"><span class="ci-icon">✗</span>Not accessible in rural or remote areas</div>
+        <div class="compare-item"><span class="ci-icon">✗</span>Measures single parameter only</div>
+      </div>
+    </div>
+    <div class="compare-card">
+      <div class="compare-head ch-prop">✓ Proposed Optical Embedded System</div>
+      <div class="compare-body">
+        <div class="compare-item"><span class="ci-icon" style="color:var(--accent)">✓</span>Fully portable, handheld device — no lab needed</div>
+        <div class="compare-item"><span class="ci-icon" style="color:var(--accent)">✓</span>Operable by anyone with minimal training</div>
+        <div class="compare-item"><span class="ci-icon" style="color:var(--accent)">✓</span>Real-time results in seconds</div>
+        <div class="compare-item"><span class="ci-icon" style="color:var(--accent)">✓</span>Low-cost BOM using commodity components</div>
+        <div class="compare-item"><span class="ci-icon" style="color:var(--accent)">✓</span>Designed for rural & point-of-care use</div>
+        <div class="compare-item"><span class="ci-icon" style="color:var(--accent)">✓</span>Dual parameter: ACR + Turbidity simultaneously</div>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ===== SYSTEM ARCHITECTURE ===== -->
+<section id="arch">
+  <div class="section-header">
+    <div class="section-label">03 — Methods / System Architecture</div>
+    <h2 class="section-title">Block Diagram & System Modules</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <!-- BLOCK DIAGRAM -->
+  <div class="arch-diagram mb1" style="margin-bottom:1.5rem">
+    <div style="font-size:11px;font-family:var(--font-mono);color:var(--text3);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:1.5rem;text-align:center">System Architecture Block Diagram</div>
+
+    <!-- Row 1: Input -->
+    <div class="arch-row">
+      <div class="arch-col">
+        <div class="arch-block ab-sample">🧪 Urine Sample<div class="sub">Input medium</div></div>
+        <div class="arch-label">Input</div>
+      </div>
+      <div class="arch-arrow">→</div>
+      <div class="arch-col">
+        <div class="arch-block ab-strip">📋 Reagent Strip<div class="sub">Albumin + Creatinine</div></div>
+        <div class="arch-label">Reaction</div>
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:center;gap:80px;margin:1rem 0">
+      <div style="display:flex;flex-direction:column;align-items:center">
+        <div style="width:2px;height:30px;background:var(--border2)"></div>
+        <div style="font-size:10px;color:var(--text3);font-family:var(--font-mono)">Color change</div>
+        <div style="width:2px;height:30px;background:var(--border2)"></div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center">
+        <div style="font-size:10px;color:var(--text3);font-family:var(--font-mono)">Urine cloud</div>
+        <div style="width:2px;height:56px;background:var(--border2)"></div>
+      </div>
+    </div>
+
+    <!-- Row 2: Sensors -->
+    <div class="arch-row" style="gap:3rem">
+      <div class="arch-col">
+        <div class="arch-block ab-rgb">🎨 TCS3200 RGB Sensor<div class="sub">Color intensity detection</div></div>
+        <div class="arch-label">Optical Sensing</div>
+      </div>
+      <div class="arch-col" style="opacity:0.3">
+        <div style="width:80px;height:2px;background:var(--border2);margin-top:22px"></div>
+      </div>
+      <div class="arch-col">
+        <div class="arch-block ab-ir">💡 IR LED + Photodiode<div class="sub">Scattered light detection</div></div>
+        <div class="arch-label">Turbidity Sensing</div>
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:center;gap:80px;margin:1rem 0">
+      <div style="width:2px;height:40px;background:linear-gradient(180deg,var(--accent),var(--accent4))"></div>
+      <div style="width:2px;height:40px;background:linear-gradient(180deg,#0b0111,var(--accent4))"></div>
+    </div>
+
+    <!-- Row 3: ESP32 Central -->
+    <div class="arch-row">
+      <div style="position:relative">
+        <div class="arch-block ab-esp" style="min-width:260px;padding:16px 24px">
+          ⚡ ESP32 Microcontroller
+          <div class="sub">Signal processing · ACR calculation · Risk classification</div>
+        </div>
+        <div style="position:absolute;top:-8px;right:-8px;background:var(--accent4);color:#000;font-size:9px;font-family:var(--font-mono);padding:2px 7px;border-radius:4px;font-weight:500">CORE</div>
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:center;gap:60px;margin:1rem 0">
+      <div style="width:2px;height:40px;background:linear-gradient(180deg,var(--accent4),var(--accent))"></div>
+      <div style="width:2px;height:40px;background:linear-gradient(180deg,var(--accent4),var(--accent4))"></div>
+    </div>
+
+    <!-- Row 4: Outputs -->
+    <div class="arch-row" style="gap:2rem">
+      <div class="arch-col">
+        <div class="arch-block ab-acr">📊 ACR Calculation<div class="sub">Albumin ÷ Creatinine</div></div>
+        <div class="arch-label">Analysis</div>
+      </div>
+      <div class="arch-col">
+        <div class="arch-block ab-turb">💧 Turbidity Analysis<div class="sub">Cloudiness index</div></div>
+        <div class="arch-label">Analysis</div>
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:center;margin:1rem 0">
+      <div style="width:2px;height:40px;background:linear-gradient(180deg,var(--accent),var(--accent))"></div>
+    </div>
+
+    <!-- Row 5: Output Display -->
+    <div class="arch-row">
+      <div class="arch-block ab-out" style="min-width:280px">
+        📱 OLED Display Output
+        <div class="sub" style="display:flex;gap:12px;justify-content:center;margin-top:6px">
+          <span style="color:var(--accent)">● Normal</span>
+          <span style="color:var(--accent4)">● Moderate</span>
+          <span style="color:var(--accent3)">● High Risk</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5 System Modules -->
+  <div class="card-label" style="font-family:var(--font-mono);font-size:10px;color:var(--text3);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:1rem">System Modules</div>
+  <div class="three-col" style="margin-bottom:1.5rem">
+    <div class="card" style="border-top:3px solid var(--accent2)">
+      <div class="card-label">Module 01</div>
+      <div class="card-title">Sample Detection</div>
+      <div style="font-size:13px;color:var(--text2)">Urine samples react with reagent strips to produce measurable color changes corresponding to albumin and creatinine levels. Strip placed in controlled light chamber.</div>
+    </div>
+    <div class="card" style="border-top:3px solid var(--accent)">
+      <div class="card-label">Module 02</div>
+      <div class="card-title">Optical Sensing</div>
+      <div style="font-size:13px;color:var(--text2)">TCS3200 RGB color sensor measures the reflected color intensity from the reagent strip. Normalized RGB values fed to microcontroller via digital I/O.</div>
+    </div>
+    <div class="card" style="border-top:3px solid #c864ff">
+      <div class="card-label">Module 03</div>
+      <div class="card-title">Turbidity Detection</div>
+      <div style="font-size:13px;color:var(--text2)">Infrared LED emits light through urine sample. Photodiode measures scattered light intensity. Cloudiness directly correlates with scattered photon count.</div>
+    </div>
+  </div>
+  <div class="two-col">
+    <div class="card" style="border-top:3px solid var(--accent4)">
+      <div class="card-label">Module 04</div>
+      <div class="card-title">Embedded Processing Unit</div>
+      <div style="font-size:13px;color:var(--text2)">ESP32 microcontroller processes all sensor signals, applies calibration curves, computes the Albumin-Creatinine Ratio and performs threshold-based risk classification in real time.</div>
+    </div>
+    <div class="card" style="border-top:3px solid var(--accent3)">
+      <div class="card-label">Module 05</div>
+      <div class="card-title">Output Module</div>
+      <div style="font-size:13px;color:var(--text2)">OLED display shows kidney risk indication (Normal / Moderate Risk / High Risk) along with raw ACR value and turbidity level. Designed for non-expert interpretation.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FLOWCHART ===== -->
+<div class="full-bleed">
+<section id="flow">
+  <div class="section-header">
+    <div class="section-label">04 — Process Flow</div>
+    <h2 class="section-title">System Flowchart</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="two-col">
+    <div>
+      <div class="flowchart">
+        <div class="flow-node start">▶ START</div>
+        <div class="flow-arrow"></div>
+        <div class="flow-node process">🧫 Urine Sample Collection</div>
+        <div class="flow-arrow"></div>
+
+        <!-- Parallel sensing -->
+        <div style="position:relative;width:100%;display:flex;justify-content:center">
+          <div style="display:flex;gap:2rem;align-items:flex-start">
+            <div style="display:flex;flex-direction:column;align-items:center;gap:0">
+              <div style="width:2px;height:20px;background:var(--border2)"></div>
+              <div class="flow-node sensor" style="min-width:160px;font-size:12px">🎨 RGB Color Sensor Detection</div>
+              <div style="width:2px;height:20px;background:var(--border2)"></div>
+            </div>
+            <div style="width:2px;height:62px;background:var(--border2);margin-top:0"></div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:0">
+              <div style="width:2px;height:20px;background:var(--border2)"></div>
+              <div class="flow-node sensor" style="min-width:160px;font-size:12px">💡 Turbidity Sensor Measurement</div>
+              <div style="width:2px;height:20px;background:var(--border2)"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flow-arrow"></div>
+        <div class="flow-node process">📡 Signal Acquisition</div>
+        <div class="flow-arrow"></div>
+        <div class="flow-node esp">⚡ ESP32 Microcontroller Processing</div>
+        <div class="flow-arrow"></div>
+
+        <div style="display:flex;gap:2rem;justify-content:center">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:0">
+            <div style="width:2px;height:20px;background:var(--border2)"></div>
+            <div class="flow-node process" style="min-width:150px;font-size:12px">Albumin Concentration Estimation</div>
+            <div style="width:2px;height:20px;background:var(--border2)"></div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:0">
+            <div style="width:2px;height:20px;background:var(--border2)"></div>
+            <div class="flow-node process" style="min-width:150px;font-size:12px">Creatinine Concentration Estimation</div>
+            <div style="width:2px;height:20px;background:var(--border2)"></div>
+          </div>
+        </div>
+
+        <div class="flow-arrow"></div>
+        <div class="flow-node esp">📐 ACR Calculation (Albumin ÷ Creatinine)</div>
+        <div class="flow-arrow"></div>
+        <div class="flow-node process">💧 Turbidity Analysis</div>
+        <div class="flow-arrow"></div>
+
+        <!-- Risk outputs -->
+        <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:4px">
+            <div class="flow-node output-n" style="min-width:100px;font-size:11px">✅ Normal</div>
+            <div style="width:2px;height:16px;background:var(--border2)"></div>
+            <div class="flow-node output-n" style="min-width:100px;font-size:10px;padding:8px 12px">Display Normal Result</div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:4px">
+            <div class="flow-node output-m" style="min-width:100px;font-size:11px">⚠ Moderate</div>
+            <div style="width:2px;height:16px;background:var(--border2)"></div>
+            <div class="flow-node output-m" style="min-width:100px;font-size:10px;padding:8px 12px">Display Warning</div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:4px">
+            <div class="flow-node output-h" style="min-width:100px;font-size:11px">🚨 High Risk</div>
+            <div style="width:2px;height:16px;background:var(--border2)"></div>
+            <div class="flow-node output-h" style="min-width:100px;font-size:10px;padding:8px 12px">High Risk Alert</div>
+          </div>
+        </div>
+
+        <div class="flow-arrow"></div>
+        <div class="flow-node start" style="background:rgba(255,107,107,0.1);border-color:var(--accent3);color:var(--accent3)">■ END</div>
+      </div>
+    </div>
+
+    <!-- ACR Classification Guide -->
+    <div style="display:flex;flex-direction:column;gap:1.25rem">
+      <div class="card">
+        <div class="card-label">ACR Risk Classification</div>
+        <div class="card-title">Threshold-Based Decision Logic</div>
+        <div class="acr-scale">
+          <div class="acr-scale-row"><div class="acr-swatch" style="background:var(--accent)"></div><strong style="color:var(--text)">Normal:</strong> ACR &lt; 30 mg/g</div>
+          <div style="height:1px;background:var(--border)"></div>
+          <div class="acr-scale-row"><div class="acr-swatch" style="background:var(--accent4)"></div><strong style="color:var(--text)">Moderate (A2):</strong> ACR 30–300 mg/g</div>
+          <div style="height:1px;background:var(--border)"></div>
+          <div class="acr-scale-row"><div class="acr-swatch" style="background:var(--accent3)"></div><strong style="color:var(--text)">Severe (A3):</strong> ACR &gt; 300 mg/g</div>
+        </div>
+        <div style="margin-top:1.25rem;height:8px;border-radius:4px;background:linear-gradient(90deg,var(--accent),var(--accent4) 40%,var(--accent3));position:relative">
+          <div style="position:absolute;left:30%;top:-20px;font-size:9px;font-family:var(--font-mono);color:var(--accent4)">30</div>
+          <div style="position:absolute;left:75%;top:-20px;font-size:9px;font-family:var(--font-mono);color:var(--accent3)">300</div>
+        </div>
+        <div style="display:flex;justify-content:space-between;margin-top:4px;font-size:9px;font-family:var(--font-mono);color:var(--text3)">
+          <span>0</span><span>ACR (mg/g)</span><span>300+</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-label">Turbidity Scale</div>
+        <div class="card-title">IR Light Scatter Levels</div>
+        <div class="turb-visual">
+          <div class="turb-col">
+            <div class="turb-circle" style="background:rgba(0,200,150,0.06)">
+              <div class="turb-inner">💧</div>
+            </div>
+            <div class="turb-label">Clear</div>
+            <div class="turb-val text-accent">Low scatter</div>
+          </div>
+          <div class="turb-arrow">→</div>
+          <div class="turb-col">
+            <div class="turb-circle" style="background:rgba(240,165,0,0.1)">
+              <div class="turb-inner">🌫</div>
+            </div>
+            <div class="turb-label">Hazy</div>
+            <div class="turb-val text-amber">Mid scatter</div>
+          </div>
+          <div class="turb-arrow">→</div>
+          <div class="turb-col">
+            <div class="turb-circle" style="background:rgba(255,107,107,0.1)">
+              <div class="turb-inner">☁️</div>
+            </div>
+            <div class="turb-label">Cloudy</div>
+            <div class="turb-val text-red">High scatter</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-label">Decision Logic (Pseudocode)</div>
+        <div style="background:var(--bg);border-radius:8px;padding:1rem;font-family:var(--font-mono);font-size:12px;line-height:1.8;color:var(--text2)">
+          <span style="color:#c864ff">if</span> ACR &lt; 30:<br/>
+          &nbsp;&nbsp;&nbsp;<span style="color:var(--accent)">display</span>("Normal — Low Risk")<br/>
+          <span style="color:#c864ff">elif</span> ACR &lt; 300:<br/>
+          &nbsp;&nbsp;&nbsp;<span style="color:var(--accent4)">display</span>("Moderate Risk — Warning")<br/>
+          <span style="color:#c864ff">else</span>:<br/>
+          &nbsp;&nbsp;&nbsp;<span style="color:var(--accent3)">display</span>("High Risk — Seek Care")<br/>
+          <br/>
+          <span style="color:var(--text3)"># Also report turbidity level</span><br/>
+          <span style="color:var(--accent2)">report</span>(turbidity_score)
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ===== WORKING PRINCIPLE ===== -->
+<section id="working">
+  <div class="section-header">
+    <div class="section-label">05 — Working Principle</div>
+    <h2 class="section-title">Sensing Mechanisms Explained</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="principle-grid">
+    <div class="principle-card pc-rgb">
+      <div class="pc-num">A</div>
+      <div class="pc-icon">🎨</div>
+      <div class="pc-title">Color Detection (Colorimetry)</div>
+      <div class="pc-body">Strip color changes based on biomarker concentration levels. The TCS3200 RGB sensor illuminates the strip and reads reflected R, G, B channel intensities. These are normalized and mapped to albumin/creatinine concentrations via a pre-built calibration curve.</div>
+      <div style="margin-top:1rem;padding:10px;background:rgba(0,163,255,0.05);border:1px solid rgba(0,163,255,0.15);border-radius:8px;font-size:12px;color:var(--text2)">
+        <strong style="color:var(--accent2)">Principle:</strong> Lambert-Beer Law — absorbance proportional to concentration.<br/>
+        Color → Absorbance → Concentration
+      </div>
+    </div>
+    <div class="principle-card pc-acr">
+      <div class="pc-num">B</div>
+      <div class="pc-icon">📐</div>
+      <div class="pc-title">ACR Calculation</div>
+      <div class="pc-body">Albumin and Creatinine concentrations are individually estimated from their respective strip pads. The ratio is then computed by the ESP32 microcontroller. ACR corrects for urine dilution — making it a more reliable CKD indicator than albumin alone.</div>
+      <div class="formula-box">ACR = Albumin (mg/L) ÷ Creatinine (g/dL)</div>
+      <div style="margin-top:8px;font-size:11px;color:var(--text3)">Unit: mg/g — clinical standard for CKD staging</div>
+    </div>
+    <div class="principle-card pc-turb">
+      <div class="pc-num">C</div>
+      <div class="pc-icon">💡</div>
+      <div class="pc-title">Turbidity Detection (Nephelometry)</div>
+      <div class="pc-body">An IR LED emits 940nm light through the urine sample. A photodiode perpendicular to the beam detects scattered photons. Clear urine → more light transmitted, less scattered. Cloudy/particulate urine → greater scatter → higher turbidity index indicating infection or debris.</div>
+      <div style="margin-top:1rem;padding:10px;background:rgba(200,100,255,0.05);border:1px solid rgba(200,100,255,0.15);border-radius:8px;font-size:12px;color:var(--text2)">
+        <strong style="color:#08020b">Principle:</strong> Mie Scattering — scattered light intensity ∝ particle density
+      </div>
+    </div>
+  </div>
+
+  <!-- Hardware components table -->
+  <div class="card mt2" style="margin-top:2rem">
+    <div class="card-label">Hardware Components</div>
+    <div class="card-title">Bill of Materials</div>
+    <table class="hw-table">
+      <thead>
+        <tr><th>#</th><th>Component</th><th>Model</th><th>Purpose</th><th>Type</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td><strong style="color:var(--text)">Microcontroller</strong></td><td><span class="comp-badge cb-amber">ESP32</span></td><td>Signal processing, ACR calculation, display control</td><td>Core Processing</td></tr>
+        <tr><td>2</td><td><strong style="color:var(--text)">RGB Color Sensor</strong></td><td><span class="comp-badge cb-teal">TCS3200</span></td><td>Detect colorimetric changes in reagent strip</td><td>Optical Sensing</td></tr>
+        <tr><td>3</td><td><strong style="color:var(--text)">Infrared LED</strong></td><td><span class="comp-badge cb-purple">940nm IR</span></td><td>Light source for turbidity measurement</td><td>Turbidity Sensing</td></tr>
+        <tr><td>4</td><td><strong style="color:var(--text)">Photodiode</strong></td><td><span class="comp-badge cb-purple">BPW34</span></td><td>Detect scattered light intensity from urine</td><td>Turbidity Sensing</td></tr>
+        <tr><td>5</td><td><strong style="color:var(--text)">OLED Display</strong></td><td><span class="comp-badge cb-blue">SSD1306 0.96"</span></td><td>Show ACR value, risk level and turbidity result</td><td>Output</td></tr>
+        <tr><td>6</td><td><strong style="color:var(--text)">Li-ion Battery</strong></td><td><span class="comp-badge cb-red">3.7V 2000mAh</span></td><td>Portable power supply for field deployment</td><td>Power</td></tr>
+        <tr><td>7</td><td><strong style="color:var(--text)">Boost Converter</strong></td><td><span class="comp-badge cb-amber">MT3608</span></td><td>Step up battery voltage to 5V for ESP32</td><td>Power</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ===== RESULTS ===== -->
+<div class="full-bleed" id="results">
+<section>
+  <div class="section-header">
+    <div class="section-label">06 — Results</div>
+    <h2 class="section-title">Experimental Results & Performance</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <!-- Performance KPIs -->
+  <div class="perf-grid" style="margin-bottom:2rem">
+    <div class="perf-card">
+      <div class="perf-val">6</div>
+      <div class="perf-label">Sample Points</div>
+      <div class="perf-sub">Tested ACR range</div>
+    </div>
+    <div class="perf-card">
+      <div class="perf-val" style="color:var(--accent2)">RGB</div>
+      <div class="perf-label">Sensor Validated</div>
+      <div class="perf-sub">Color variation confirmed</div>
+    </div>
+    <div class="perf-card">
+      <div class="perf-val" style="color:#0e0513">3-tier</div>
+      <div class="perf-label">Classification</div>
+      <div class="perf-sub">Normal / Moderate / High</div>
+    </div>
+    <div class="perf-card">
+      <div class="perf-val" style="color:var(--accent4)">Real-time</div>
+      <div class="perf-label">Processing</div>
+      <div class="perf-sub">Embedded on ESP32</div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <!-- Results table -->
+    <div class="card">
+      <div class="card-label">Experimental Data</div>
+      <div class="card-title">ACR-Based Kidney Screening Results</div>
+      <table class="results-table" style="margin-top:0.75rem">
+        <thead>
+          <tr><th>Sample</th><th>Albumin (mg/L)</th><th>Creatinine (g/dL)</th><th>ACR (mg/g)</th><th>Risk</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>S1</td><td>2</td><td>0.9</td><td>2.2</td><td><span class="risk-pill rp-normal"><span class="rp-dot" style="background:var(--accent)"></span>Normal</span></td></tr>
+          <tr><td>S2</td><td>5</td><td>0.8</td><td>6.2</td><td><span class="risk-pill rp-normal"><span class="rp-dot" style="background:var(--accent)"></span>Normal</span></td></tr>
+          <tr><td>S3</td><td>10</td><td>0.9</td><td>11.1</td><td><span class="risk-pill rp-normal"><span class="rp-dot" style="background:var(--accent)"></span>Normal</span></td></tr>
+          <tr><td>S4</td><td>25</td><td>0.8</td><td>31.2</td><td><span class="risk-pill rp-moderate"><span class="rp-dot" style="background:var(--accent4)"></span>Moderate</span></td></tr>
+          <tr><td>S5</td><td>100</td><td>0.8</td><td>125.0</td><td><span class="risk-pill rp-moderate"><span class="rp-dot" style="background:var(--accent4)"></span>Moderate</span></td></tr>
+          <tr><td>S6</td><td>200</td><td>0.8</td><td>250.0</td><td><span class="risk-pill rp-high"><span class="rp-dot" style="background:var(--accent3)"></span>High Risk</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ACR Bar Chart -->
+    <div class="card">
+      <div class="card-label">Visual Chart</div>
+      <div class="card-title">ACR Values Across Samples</div>
+      <div class="bar-chart" id="barChart">
+        <div class="bar-row"><div class="bar-label">S1 (2.2)</div><div class="bar-track"><div class="bar-fill bf-normal" style="width:1%">2.2</div></div></div>
+        <div class="bar-row"><div class="bar-label">S2 (6.2)</div><div class="bar-track"><div class="bar-fill bf-normal" style="width:2.5%">6.2</div></div></div>
+        <div class="bar-row"><div class="bar-label">S3 (11.1)</div><div class="bar-track"><div class="bar-fill bf-normal" style="width:4.5%">11.1</div></div></div>
+        <div class="bar-row"><div class="bar-label">S4 (31.2)</div><div class="bar-track"><div class="bar-fill bf-moderate" style="width:12.5%">31.2</div></div></div>
+        <div class="bar-row"><div class="bar-label">S5 (125)</div><div class="bar-track"><div class="bar-fill bf-moderate" style="width:50%">125</div></div></div>
+        <div class="bar-row"><div class="bar-label">S6 (250)</div><div class="bar-track"><div class="bar-fill bf-high" style="width:100%">250</div></div></div>
+      </div>
+      <div style="display:flex;gap:1rem;margin-top:1rem;flex-wrap:wrap">
+        <span style="font-size:11px;color:var(--accent);font-family:var(--font-mono)">● Normal (&lt;30)</span>
+        <span style="font-size:11px;color:var(--accent4);font-family:var(--font-mono)">● Moderate (30–300)</span>
+        <span style="font-size:11px;color:var(--accent3);font-family:var(--font-mono)">● High (&gt;300)</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Calibration Graph using Canvas -->
+  <div class="chart-wrap" style="margin-top:1.5rem">
+    <div class="chart-title">Calibration Curve: Albumin Concentration vs RGB Sensor Output Intensity</div>
+    <canvas id="calibChart" height="220"></canvas>
+  </div>
+
+  <!-- Turbidity Detection Signal Chart -->
+  <div class="two-col" style="margin-top:1.5rem">
+    <div class="chart-wrap">
+      <div class="chart-title">ACR Values for Different Urine Samples</div>
+      <canvas id="acrChart" height="200"></canvas>
+    </div>
+    <div class="chart-wrap">
+      <div class="chart-title">Turbidity Detection — IR LED Photodiode Response</div>
+      <canvas id="turbChart" height="200"></canvas>
+    </div>
+  </div>
+
+  <!-- Key Observations -->
+  <div class="card" style="margin-top:1.5rem">
+    <div class="card-label">Key Observations</div>
+    <div class="card-title">System Validation Findings</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:0.5rem">
+      <div style="display:flex;gap:10px;align-items:flex-start"><span style="color:var(--accent);font-size:16px;flex-shrink:0">◆</span><div><strong style="color:var(--text);font-size:14px">RGB Sensor Validation</strong><div style="font-size:13px;color:var(--text2);margin-top:3px">RGB sensor shows measurable and consistent color variation with changing albumin and creatinine levels across all test samples.</div></div></div>
+      <div style="display:flex;gap:10px;align-items:flex-start"><span style="color:var(--accent2);font-size:16px;flex-shrink:0">◆</span><div><strong style="color:var(--text);font-size:14px">Turbidity Detection</strong><div style="font-size:13px;color:var(--text2);margin-top:3px">Turbidity module detects scattered light variations in cloudy urine samples with repeatable signal trends across concentration levels.</div></div></div>
+      <div style="display:flex;gap:10px;align-items:flex-start"><span style="color:var(--accent4);font-size:16px;flex-shrink:0">◆</span><div><strong style="color:var(--text);font-size:14px">Calibration Consistency</strong><div style="font-size:13px;color:var(--text2);margin-top:3px">Calibration tests show consistent monotonic signal trends for different concentration levels, validating the sensing approach.</div></div></div>
+      <div style="display:flex;gap:10px;align-items:flex-start"><span style="color:#15061e;font-size:16px;flex-shrink:0">◆</span><div><strong style="color:var(--text);font-size:14px">Real-Time Processing</strong><div style="font-size:13px;color:var(--text2);margin-top:3px">The embedded ESP32 system enables real-time signal processing and rapid screening without any external computing resources.</div></div></div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ===== NOVELTY ===== -->
+<section id="novelty">
+  <div class="section-header">
+    <div class="section-label">07 — Novelty & Advantages</div>
+    <h2 class="section-title">What Makes This Unique</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="novelty-grid">
+    <div class="novelty-card">
+      <div class="novelty-icon ni-teal">🔄</div>
+      <div><div class="novelty-title">Dual-Parameter Sensing</div><div class="novelty-body">Combines ACR colorimetric detection with turbidity analysis in a single portable device — no other low-cost system integrates both simultaneously.</div></div>
+    </div>
+    <div class="novelty-card">
+      <div class="novelty-icon ni-blue">⚡</div>
+      <div><div class="novelty-title">Real-Time Embedded Processing</div><div class="novelty-body">All computation runs on-device via ESP32 — no cloud, no smartphone, no internet required. Full offline operation for rural deployment.</div></div>
+    </div>
+    <div class="novelty-card">
+      <div class="novelty-icon ni-amber">💰</div>
+      <div><div class="novelty-title">Ultra Low-Cost BOM</div><div class="novelty-body">Uses commodity components (TCS3200, ESP32, photodiode) available globally. Total BOM cost fraction of conventional diagnostic equipment.</div></div>
+    </div>
+    <div class="novelty-card">
+      <div class="novelty-icon ni-purple">📊</div>
+      <div><div class="novelty-title">ACR vs Single Parameter</div><div class="novelty-body">Uses Albumin-Creatinine Ratio instead of albumin alone — corrects for urine dilution and provides a clinically superior, standardized CKD marker.</div></div>
+    </div>
+    <div class="novelty-card">
+      <div class="novelty-icon ni-teal">🌍</div>
+      <div><div class="novelty-title">Point-of-Care Design</div><div class="novelty-body">Designed from the ground up for POC use — portable, battery-powered, simple one-step test procedure operable by non-clinical staff.</div></div>
+    </div>
+    <div class="novelty-card">
+      <div class="novelty-icon ni-red">🔬</div>
+      <div><div class="novelty-title">Reagent Strip Compatible</div><div class="novelty-body">Works with standard commercial urine dipstick strips — no proprietary consumables required, enabling wide accessibility and low running costs.</div></div>
+    </div>
+  </div>
+
+  <!-- Advantages -->
+  <div class="card" style="margin-top:1.5rem">
+    <div class="card-label">System Advantages</div>
+    <div class="card-title">Advantages at a Glance</div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:0.75rem">
+      <div style="text-align:center;padding:1.25rem;border-radius:10px;background:rgba(0,200,150,0.06);border:1px solid rgba(0,200,150,0.15)">
+        <div style="font-size:28px;margin-bottom:0.5rem">💰</div>
+        <div style="font-family:var(--font-head);font-weight:700;color:var(--white);font-size:14px">Low Cost</div>
+        <div style="font-size:12px;color:var(--text2);margin-top:4px">Affordable components for mass deployment</div>
+      </div>
+      <div style="text-align:center;padding:1.25rem;border-radius:10px;background:rgba(0,163,255,0.06);border:1px solid rgba(0,163,255,0.15)">
+        <div style="font-size:28px;margin-bottom:0.5rem">📱</div>
+        <div style="font-family:var(--font-head);font-weight:700;color:var(--white);font-size:14px">Portable</div>
+        <div style="font-size:12px;color:var(--text2);margin-top:4px">Handheld, battery powered, field-ready</div>
+      </div>
+      <div style="text-align:center;padding:1.25rem;border-radius:10px;background:rgba(240,165,0,0.06);border:1px solid rgba(240,165,0,0.15)">
+        <div style="font-size:28px;margin-bottom:0.5rem">⚡</div>
+        <div style="font-family:var(--font-head);font-weight:700;color:var(--white);font-size:14px">Fast Results</div>
+        <div style="font-size:12px;color:var(--text2);margin-top:4px">Real-time output in seconds</div>
+      </div>
+      <div style="text-align:center;padding:1.25rem;border-radius:10px;background:rgba(200,100,255,0.06);border:1px solid rgba(200,100,255,0.15)">
+        <div style="font-size:28px;margin-bottom:0.5rem">👨‍⚕️</div>
+        <div style="font-family:var(--font-head);font-weight:700;color:var(--white);font-size:14px">Easy to Use</div>
+        <div style="font-size:12px;color:var(--text2);margin-top:4px">No clinical training required</div>
+      </div>
+      <div style="text-align:center;padding:1.25rem;border-radius:10px;background:rgba(0,200,150,0.06);border:1px solid rgba(0,200,150,0.15)">
+        <div style="font-size:28px;margin-bottom:0.5rem">🌍</div>
+        <div style="font-family:var(--font-head);font-weight:700;color:var(--white);font-size:14px">Rural Ready</div>
+        <div style="font-size:12px;color:var(--text2);margin-top:4px">No lab or internet needed</div>
+      </div>
+      <div style="text-align:center;padding:1.25rem;border-radius:10px;background:rgba(255,107,107,0.06);border:1px solid rgba(255,107,107,0.15)">
+        <div style="font-size:28px;margin-bottom:0.5rem">🔄</div>
+        <div style="font-family:var(--font-head);font-weight:700;color:var(--white);font-size:14px">Dual Sensing</div>
+        <div style="font-size:12px;color:var(--text2);margin-top:4px">ACR + Turbidity simultaneously</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== LIMITATIONS ===== -->
+<div class="full-bleed">
+<section id="limitations">
+  <div class="section-header">
+    <div class="section-label">08 — Limitations</div>
+    <h2 class="section-title">Current Constraints</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="limit-grid">
+    <div class="limit-card"><div class="limit-icon">⚠️</div><div><div class="limit-title">Not a Replacement for Lab Tests</div><div class="limit-body">The system provides preliminary screening only. Positive results require confirmatory laboratory-grade analysis by a clinician.</div></div></div>
+    <div class="limit-card"><div class="limit-icon">📏</div><div><div class="limit-title">Semi-Quantitative Accuracy</div><div class="limit-body">Colorimetric strip reading provides approximate concentrations. Accuracy is lower than ion-specific electrodes or spectrophotometry.</div></div></div>
+    <div class="limit-card"><div class="limit-icon">🔧</div><div><div class="limit-title">Calibration Dependency</div><div class="limit-body">System requires initial calibration with known concentration standards. Calibration drift may occur with temperature and component aging.</div></div></div>
+    <div class="limit-card"><div class="limit-icon">💡</div><div><div class="limit-title">Lighting Conditions</div><div class="limit-body">Ambient light interference can affect RGB sensor readings. Controlled light chamber partially mitigates but does not fully eliminate this effect.</div></div></div>
+  </div>
+</section>
+</div>
+
+<!-- ===== FUTURE SCOPE ===== -->
+<section id="future">
+  <div class="section-header">
+    <div class="section-label">09 — Future Scope</div>
+    <h2 class="section-title">Roadmap & Enhancements</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="two-col">
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-dot" style="background:var(--accent)"></div>
+        <div class="tl-content">
+          <div class="tl-phase" style="background:rgba(0,200,150,0.1);color:var(--accent)">Phase 1 — Near Term</div>
+          <div class="tl-title">📲 Mobile App Integration</div>
+          <div class="tl-body">Bluetooth connectivity to dedicated mobile app for patient history tracking, report generation, and trend analysis over time.</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot" style="background:var(--accent2)"></div>
+        <div class="tl-content">
+          <div class="tl-phase" style="background:rgba(0,163,255,0.1);color:var(--accent2)">Phase 2 — Mid Term</div>
+          <div class="tl-title">☁️ Cloud Data Storage</div>
+          <div class="tl-body">Wi-Fi enabled data upload to cloud-based EMR systems for longitudinal monitoring, aggregate analytics, and telemedicine integration.</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot" style="background:#c864ff"></div>
+        <div class="tl-content">
+          <div class="tl-phase" style="background:rgba(200,100,255,0.1);color:#c864ff">Phase 3 — Mid Term</div>
+          <div class="tl-title">🤖 AI/ML-Based Analysis</div>
+          <div class="tl-body">On-device TinyML models trained on large urine strip datasets for improved concentration estimation accuracy and anomaly detection beyond simple threshold classification.</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot" style="background:var(--accent4)"></div>
+        <div class="tl-content">
+          <div class="tl-phase" style="background:rgba(240,165,0,0.1);color:var(--accent4)">Phase 4 — Long Term</div>
+          <div class="tl-title">🏥 Clinical Validation</div>
+          <div class="tl-body">Multi-center clinical trials to validate accuracy against gold-standard laboratory methods. Regulatory submission for IVD clearance (CDSCO/FDA).</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot" style="background:var(--accent3)"></div>
+        <div class="tl-content">
+          <div class="tl-phase" style="background:rgba(255,107,107,0.1);color:var(--accent3)">Phase 5 — Long Term</div>
+          <div class="tl-title">🌐 IoT Healthcare Network</div>
+          <div class="tl-body">Networked fleet of devices enabling community-level CKD surveillance, early population screening programs, and public health analytics dashboards.</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:1.25rem">
+      <div class="card">
+        <div class="card-label">Technology Additions Planned</div>
+        <div class="card-title">Expanded Capabilities</div>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:0.5rem">
+          <div style="display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:8px;background:var(--bg2);border:1px solid var(--border)">
+            <span style="color:var(--accent);font-size:14px">→</span>
+            <span style="font-size:13px;color:var(--text2)">Additional biomarkers: pH, glucose, protein, blood</span>
+          </div>
+          <div style="display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:8px;background:var(--bg2);border:1px solid var(--border)">
+            <span style="color:var(--accent2);font-size:14px">→</span>
+            <span style="font-size:13px;color:var(--text2)">Temperature compensation for calibration accuracy</span>
+          </div>
+          <div style="display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:8px;background:var(--bg2);border:1px solid var(--border)">
+            <span style="color:#c864ff;font-size:14px">→</span>
+            <span style="font-size:13px;color:var(--text2)">Voice output for visually impaired patients</span>
+          </div>
+          <div style="display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:8px;background:var(--bg2);border:1px solid var(--border)">
+            <span style="color:var(--accent4);font-size:14px">→</span>
+            <span style="font-size:13px;color:var(--text2)">Solar-powered variant for off-grid deployment</span>
+          </div>
+          <div style="display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:8px;background:var(--bg2);border:1px solid var(--border)">
+            <span style="color:var(--accent3);font-size:14px">→</span>
+            <span style="font-size:13px;color:var(--text2)">3D-printed enclosure for ruggedized field use</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-label">Market & Impact</div>
+        <div class="card-title">Deployment Potential</div>
+        <div style="font-size:13px;color:var(--text2);line-height:1.7;margin-bottom:1rem">
+          CKD affects ~850 million people globally. Over 80% of cases in low-income countries go undetected. A &lt;$50 screening device deployed at community health centers could identify millions of at-risk individuals annually.
+        </div>
+        <div style="display:flex;gap:1rem;flex-wrap:wrap">
+          <div style="padding:8px 16px;border-radius:20px;background:rgba(0,200,150,0.08);border:1px solid rgba(0,200,150,0.2);font-size:12px;color:var(--accent);font-family:var(--font-head);font-weight:600">Primary Health Centers</div>
+          <div style="padding:8px 16px;border-radius:20px;background:rgba(0,163,255,0.08);border:1px solid rgba(0,163,255,0.2);font-size:12px;color:var(--accent2);font-family:var(--font-head);font-weight:600">Mobile Health Camps</div>
+          <div style="padding:8px 16px;border-radius:20px;background:rgba(240,165,0,0.08);border:1px solid rgba(240,165,0,0.2);font-size:12px;color:var(--accent4);font-family:var(--font-head);font-weight:600">Rural Clinics</div>
+          <div style="padding:8px 16px;border-radius:20px;background:rgba(200,100,255,0.08);border:1px solid rgba(200,100,255,0.2);font-size:12px;color:#c864ff;font-family:var(--font-head);font-weight:600">Dialysis Monitoring</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONCLUSION ===== -->
+<div class="full-bleed">
+<section id="conclusion">
+  <div class="section-header">
+    <div class="section-label">10 — Conclusion</div>
+    <h2 class="section-title">Summary & Impact</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="conclusion-hero">
+    <h3 style="font-family:var(--font-display);font-size:clamp(1.4rem,2.5vw,1.9rem);font-weight:700;color:var(--white);margin-bottom:1.25rem;line-height:1.3">A Portable, Real-Time, Low-Cost Solution for Early CKD Screening</h3>
+    <p class="conclusion-text">
+      This study successfully demonstrates a portable and low-cost optical embedded system for early kidney health screening. By combining <strong style="color:var(--accent)">colorimetric biomarker detection</strong> (RGB-based ACR estimation) with <strong style="color:var(--accent2)">infrared turbidity analysis</strong>, the system delivers a comprehensive preliminary diagnostic capability that was previously only available in clinical laboratory settings.
+    </p>
+    <p class="conclusion-text" style="margin-top:1rem">
+      The integration of optical sensing with embedded processing enables <strong style="color:var(--accent4)">rapid ACR estimation</strong> and <strong style="color:#c864ff">kidney risk indication</strong> in real-time, making the device uniquely suitable for point-of-care diagnostics and rural healthcare applications where conventional testing is inaccessible or unaffordable.
+    </p>
+    <div class="conclusion-chips">
+      <span class="chip chip-teal">✓ Portable solution</span>
+      <span class="chip chip-teal">✓ Real-time ACR analysis</span>
+      <span class="chip chip-blue">✓ Dual optical sensing</span>
+      <span class="chip chip-blue">✓ Embedded processing</span>
+      <span class="chip chip-teal">✓ Preventive healthcare tool</span>
+      <span class="chip chip-blue">✓ Point-of-care ready</span>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ===== REFERENCES ===== -->
+<section id="references">
+  <div class="section-header">
+    <div class="section-label">11 — References</div>
+    <h2 class="section-title">Citations</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="ref-item"><strong>[1]</strong> Levey AS et al., "Chronic Kidney Disease." <em>The Lancet</em>, 2020. — Foundational epidemiology and clinical staging of CKD globally.</div>
+  <div class="ref-item"><strong>[2]</strong> Zhang Y et al., "Optical Biosensors for Medical Diagnostics." <em>Biosensors and Bioelectronics</em>, 2022. — Review of optical sensing techniques for point-of-care medical applications.</div>
+  <div class="ref-item"><strong>[3]</strong> WHO Global Report on Kidney Disease, 2023. — World Health Organization statistics and policy recommendations on kidney disease burden.</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>Dept. of Biomedical Engineering · <span>SRMIST, Kattankulathur — 603203</span></div>
+  <div style="margin-top:6px">ICB 2026 · <span>Birendra Prasad Yadav, Surya S, Anush A</span> · Low Cost Optical Embedded System for Early Kidney Health Screening</div>
+</footer>
+
+<!-- CHART.JS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<script>
+Chart.defaults.color = '#8fa8c8';
+Chart.defaults.borderColor = '#1e2d4a';
+Chart.defaults.font.family = "'JetBrains Mono', monospace";
+
+// Calibration Curve
+const cc = document.getElementById('calibChart').getContext('2d');
+new Chart(cc,{type:'line',data:{labels:[0,25,50,75,100,125,150,175,200],datasets:[{label:'RGB Sensor Output (Intensity Units)',data:[20,55,90,120,148,170,192,210,245],borderColor:'#00c896',backgroundColor:'rgba(0,200,150,0.08)',borderWidth:2.5,pointBackgroundColor:'#00c896',pointRadius:5,pointHoverRadius:7,tension:0.35,fill:true}]},options:{responsive:true,animation:{duration:1200},plugins:{legend:{display:true,labels:{boxWidth:12,font:{size:11}}},tooltip:{backgroundColor:'#151f35',borderColor:'#1e2d4a',borderWidth:1}},scales:{x:{title:{display:true,text:'Albumin Concentration (mg/dL)',font:{size:11}},grid:{color:'rgba(30,45,74,0.5)'}},y:{title:{display:true,text:'RGB Sensor Output (Intensity Units)',font:{size:11}},min:0,max:260,grid:{color:'rgba(30,45,74,0.5)'}}}}});
+
+// ACR Chart
+const ac = document.getElementById('acrChart').getContext('2d');
+new Chart(ac,{type:'bar',data:{labels:['S1','S2','S3','S4','S5','S6'],datasets:[{label:'ACR (mg/g)',data:[2.2,6.2,11.1,31.2,125,250],backgroundColor:['rgba(0,200,150,0.7)','rgba(0,200,150,0.7)','rgba(0,200,150,0.7)','rgba(240,165,0,0.7)','rgba(240,165,0,0.7)','rgba(255,107,107,0.7)'],borderColor:['#00c896','#00c896','#00c896','#f0a500','#f0a500','#ff6b6b'],borderWidth:1.5,borderRadius:4}]},options:{responsive:true,animation:{duration:1000},plugins:{legend:{display:false},tooltip:{backgroundColor:'#151f35',borderColor:'#1e2d4a',borderWidth:1}},scales:{x:{grid:{color:'rgba(30,45,74,0.5)'}},y:{title:{display:true,text:'ACR (mg/g)',font:{size:10}},grid:{color:'rgba(30,45,74,0.5)'}}}}});
+
+// Turbidity Chart
+const tc = document.getElementById('turbChart').getContext('2d');
+new Chart(tc,{type:'line',data:{labels:['Clear','Slightly Hazy','Hazy','Cloudy','Very Cloudy','Opaque'],datasets:[{label:'Photodiode Signal (mV)',data:[850,700,520,340,180,60],borderColor:'#c864ff',backgroundColor:'rgba(200,100,255,0.08)',borderWidth:2.5,pointBackgroundColor:'#c864ff',pointRadius:5,tension:0.35,fill:true},{label:'NTU (Turbidity)',data:[0.5,8,25,80,200,400],borderColor:'#00a3ff',backgroundColor:'transparent',borderWidth:2,pointBackgroundColor:'#00a3ff',pointRadius:4,tension:0.35,yAxisID:'y2'}]},options:{responsive:true,animation:{duration:1200},plugins:{legend:{display:true,labels:{boxWidth:10,font:{size:10}}},tooltip:{backgroundColor:'#151f35',borderColor:'#1e2d4a',borderWidth:1}},scales:{x:{grid:{color:'rgba(30,45,74,0.5)'}},y:{title:{display:true,text:'Signal (mV)',font:{size:10}},grid:{color:'rgba(30,45,74,0.5)'}},y2:{position:'right',title:{display:true,text:'NTU',font:{size:10}},grid:{drawOnChartArea:false}}}}});
+</script>
+</body>
+</html>
